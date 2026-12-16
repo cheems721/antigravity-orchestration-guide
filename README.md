@@ -1,0 +1,237 @@
+# Antigravity Orchestration Guide
+
+A practical playbook for orchestrating **Google Antigravity** plugins, global skills, MCP servers, **Paperclip**, and **Harness² (WSL Ubuntu)** as one cohesive engineering environment.
+
+---
+
+## 1. Environment Architecture
+
+Your setup spans two layers: **Windows** (where Antigravity, plugins, global skills, MCP servers, and Paperclip live) and **WSL Ubuntu** (where POSIX-only tools like Google Research's **Harness²** run).
+
+```mermaid
+flowchart TB
+  User["You (Antigravity Chat / IDE)"] --> Agy["Antigravity Agent (Windows)"]
+
+  subgraph Win["Windows Host (~/.gemini/config/)"]
+    Plugins["Plugins (~/.gemini/config/plugins/)<br/>superpowers · ecc · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max<br/>marketing-skills · humanizer"]
+    Skills["Global Skills (~/.gemini/config/skills/)<br/>reverse-engineer-anything · archify · archify-pr<br/>design-taste-frontend"]
+    MCP["MCP Servers (~/.gemini/config/mcp_config.json)<br/>rea (rea-agents@6.7.0) · graphify-mcp"]
+    Paperclip["Paperclip CLI (paperclipai)<br/>Multi-agent org & runtime orchestration"]
+  end
+
+  subgraph WSL["WSL Ubuntu (~/harness2)"]
+    H2["Harness² (Python 3.12 .venv)<br/>Recursive Propose–Probe–Compose"]
+    OC["OpenCode Executor (v1.14.18 + bun@1.3.11)"]
+    JB["JobBench Dataset (566 files, 35 domains)"]
+    H2 --> OC --> JB
+  end
+
+  Agy --> Plugins
+  Agy --> Skills
+  Agy --> MCP
+  Paperclip -. "Coordinates runtimes" .-> Agy
+  Agy -- "wsl -d Ubuntu" --> H2
+```
+
+### Where Customizations Live & Loading Priority
+
+Antigravity discovers customizations in this order (highest priority first):
+
+1. **Workspace project**: `.agents/` (or `AGENTS.md` / `GEMINI.md`) walking up from the active workspace root.
+2. **Workspace declared configs**: `skills.json` / `plugins.json`.
+3. **Global user config (Windows)**:
+   - Plugins: `%USERPROFILE%\.gemini\config\plugins\<plugin-name>\`
+   - Global skills: `%USERPROFILE%\.gemini\config\skills\<skill-name>\SKILL.md`
+   - Global MCP servers: `%USERPROFILE%\.gemini\config\mcp_config.json`
+4. **Built-in customizations**: Bundled with Antigravity.
+
+> **Progressive disclosure:** Antigravity only injects skill names and short descriptions at startup. Full `SKILL.md` instructions are loaded on demand when a task matches—so having many plugins installed does not automatically fill your context window, **as long as you keep prompts scoped** and toggle off unused heavy plugins when needed.
+
+---
+
+## 2. Installed Stack — What to Use and When
+
+Instead of invoking plugins at random, map each tool to a specific phase of your workflow:
+
+### A. Discovery, Architecture & Planning
+| Tool | Type | Best Used For |
+|---|---|---|
+| **`superpowers`** | Plugin (15 skills, 1 hook) | Brainstorming before coding, writing implementation plans, subagent-driven execution, systematic debugging, TDD, and verification before claiming completion. |
+| **`mattpocock-skills`** | Plugin (27 skills) | Stress-testing ideas (`grill-me`), turning specs into tickets (`to-spec`, `to-tickets`), domain modeling, rapid prototypes, and writing agent docs. |
+| **`graphify`** | Plugin + MCP (`graphify-mcp`) + Python CLI (`graphifyy`) | Turning a codebase, docs, SQL schemas, and PDFs into a deterministic AST-backed knowledge graph you can query without a vector store. |
+| **`archify` + `archify-pr`** | Global skills | Generating interactive, self-contained HTML diagrams (10 types: architecture, sequence, workflow, ERD, dataflow, etc.) and visual PR/diff walkthroughs. |
+
+### B. Engineering, Code Quality & Review
+| Tool | Type | Best Used For |
+|---|---|---|
+| **`agent-skills`** | Plugin (26 skills, 5 subagents) | Production engineering workflows plus dedicated subagents: `code-reviewer`, `security-auditor`, `test-engineer`, `accessibility-auditor`, `web-performance-auditor`. |
+| **`ecc`** | Plugin (328 skills, 23 rules) | Broad language/framework patterns (Python, Go, Rust, TypeScript, Django, Laravel, Spring Boot, Postgres, Docker, Kubernetes, Playwright E2E, security reviews). |
+| **`ponytail`** | Plugin (7 skills) | Anti-overengineering mindset: reuse existing code, standard libraries, and platform features before writing new abstractions. |
+
+### C. Frontend, UI/UX & Design Craft
+| Tool | Type | Best Used For |
+|---|---|---|
+| **`impeccable`** | Plugin (1 skill) | Design vocabulary for steering UI quality (`polish`, `bolder`, `critique`, `audit`) and catching generic "AI slop" before shipping. |
+| **`ui-ux-pro-max`** | Plugin (7 skills) | Cross-platform UI/UX design systems, brand identity, banners, and HTML/Chart.js slide decks. |
+| **`design-taste-frontend`** (`taste-skill`) | Global skill | Art-directed landing pages and browser-verified frontend polish. *(Note: `skills.sh` automated scanners flagged `library/sites.json` and indirect prompt-injection risk when scraping arbitrary external URLs—review before using on untrusted sites.)* |
+
+### D. Reverse Engineering & Runtime Inspection
+| Tool | Type | Best Used For |
+|---|---|---|
+| **REA (`rea-agents@6.7.0`)** | Global MCP server (`rea`) + Global skill (`reverse-engineer-anything`) | Inspecting shipped apps/binaries without source: Electron `.asar` & JS bundles, ZIP/APK/IPA/MSIX archives, .NET assemblies, HAR/SAZ network captures, and live browser runtime. *(Native C/C++ or Android decompilation optionally connects to Ghidra/JADX if configured later.)* |
+
+### E. Writing & Growth
+| Tool | Type | Best Used For |
+|---|---|---|
+| **`humanizer`** | Plugin (1 skill) | Removing telltale AI phrasing from prose, docs, blog posts, and emails. |
+| **`marketing-skills`** | Plugin (53 skills) | Copywriting, SEO audits, CRO, pricing, onboarding, launches, and growth loops. |
+
+### F. Multi-Agent & Recursive Harness Orchestration
+| Tool | Runtime | Best Used For |
+|---|---|---|
+| **`paperclipai`** (`paperclipai` / `pc`) | Windows global CLI | Self-hosted agent org chart & control plane that coordinates multiple agent runtimes (Antigravity, Claude Code, Codex, OpenCode, Cursor). |
+| **`harness2`** (`google-research/harness2`) | WSL Ubuntu (`~/harness2/.venv`) | Recursive agent harnessing (**Propose–Probe–Compose**) over OpenCode or Codex executors on professional benchmarks (`JobBench`, `LAB`, `WorkBuddy-Bench`). |
+
+---
+
+## 3. Orchestration Playbooks
+
+### Playbook 1: Build a New Feature End-to-End
+1. **Align & design**: Ask Antigravity to use `superpowers` (`brainstorming`) or `mattpocock-skills` (`grill-me`) to pressure-test requirements before touching code.
+2. **Map the codebase**: On unfamiliar repos, run `graphify` to build a knowledge graph or `archify` to diagram the target subsystem.
+3. **Keep scope minimal**: Invoke `ponytail` to check whether the standard library or existing modules already solve part of the problem.
+4. **Implement with guardrails**: Use `superpowers` (`writing-plans` → `test-driven-development`) plus domain patterns from `ecc` or `agent-skills`.
+5. **Multi-angle review**: Delegate to `agent-skills` subagents (`code-reviewer`, `security-auditor`, `test-engineer`), and generate a visual PR walkthrough with `archify-pr`.
+
+### Playbook 2: Frontend / Landing Page Polish
+1. **Design system & layout**: Start with `ui-ux-pro-max` for tokens, typography, and layout structure.
+2. **Critique & refine**: Run `impeccable` to audit hierarchy, contrast, spacing, and remove generic AI patterns.
+3. **Performance & accessibility**: Run `agent-skills` subagents (`accessibility-auditor`, `web-performance-auditor`).
+4. **Copy pass**: Run `marketing-skills` (`copywriting` / `cro`) followed by `humanizer` to make copy sound natural.
+
+### Playbook 3: Reverse-Engineer a Shipped App or Capture
+1. Ensure the `rea` MCP server is loaded (verify via **Additional Options (`...`) → MCP Servers**).
+2. Give Antigravity a concrete local target, for example:
+   > *"Use REA to inspect `C:\path\to\resources\app.asar` and trace how authentication tokens are stored and refreshed."*
+3. Pair with `archify` to turn REA's findings into an interactive architecture or sequence diagram.
+
+### Playbook 4: Drive Harness² (WSL Ubuntu) from Antigravity
+Harness² runs in **WSL Ubuntu** using its own **OpenCode** or **Codex** executor—it does not load Antigravity plugins directly, but you can pair them cleanly:
+- **Drive experiments from Antigravity**: Ask Antigravity to run `harness2`, `harness2-judge`, and `harness2-report` in WSL Ubuntu, inspect `~/harness2/runs/`, and diagnose failures.
+- **Reuse selected `SKILL.md` skills inside Harness²**: Your Windows plugins are readable from WSL at `/mnt/c/Users/<you>/.gemini/config/plugins/<plugin>/skills/`. Copy 2–5 domain-relevant `SKILL.md` folders into your WSL OpenCode/Codex skill path rather than loading all 400+ skills at once.
+
+---
+
+## 4. Managing Your Environment
+
+### Plugin Lifecycle (`agy` CLI)
+```powershell
+# List all installed plugins and their enabled/disabled state
+agy plugin list
+
+# Install a plugin from a GitHub repo (auto-converts Claude Code & Gemini CLI plugins)
+agy plugin install https://github.com/<owner>/<repo>
+
+# Validate a plugin before installing
+agy plugin validate https://github.com/<owner>/<repo>
+
+# Enable, disable, or uninstall a plugin
+agy plugin enable <name>
+agy plugin disable <name>
+agy plugin uninstall <name>
+```
+
+> **Tip:** If you have many plugins enabled and notice noisy skill selection or slower startup, disable niche plugins you aren't currently using (`agy plugin disable <name>` or via the **Customizations / Plugins** UI) and re-enable them when needed.
+
+### When Do You Need to Restart Antigravity?
+- **Enabling/disabling an existing plugin**: Takes effect live (no restart needed).
+- **Adding a new skill folder**: Discovered automatically on the next turn.
+- **Adding/editing an MCP server (`mcp_config.json`) or changing Windows `PATH`**: **Restart Antigravity** so the language server spawns the new MCP server with the updated environment.
+
+### Health Checks
+```powershell
+# Verify REA MCP registration and bundled skill
+npx rea-agents doctor --client antigravity
+
+# Verify Archify core runtime
+node "$HOME\.gemini\config\skills\archify\bin\archify.mjs" doctor
+
+# Verify Paperclip CLI
+paperclipai --version
+
+# Verify Graphify CLI
+graphify --help
+```
+
+In **WSL Ubuntu** (Harness² + JobBench):
+```bash
+cd ~/harness2
+source .venv/bin/activate
+harness2-check --bench jb
+harness2 --bench jb --k 1 --mode parallel --max-tasks 1 --dry-run
+```
+
+---
+
+## 5. Reproducing This Setup from Scratch
+
+### 1. Antigravity Plugins (Windows PowerShell)
+```powershell
+agy plugin install https://github.com/obra/superpowers
+agy plugin install https://github.com/mattpocock/skills
+agy plugin install https://github.com/affaan-m/ECC
+agy plugin install https://github.com/addyosmani/agent-skills
+agy plugin install https://github.com/blader/humanizer
+agy plugin install https://github.com/coreyhaines31/marketingskills
+agy plugin install https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+agy plugin install https://github.com/DietrichGebert/ponytail
+agy plugin install https://github.com/pbakaus/impeccable
+agy plugin install https://github.com/Graphify-Labs/graphify
+```
+
+### 2. Global Skills & CLIs (Windows PowerShell)
+```powershell
+# REA (Reverse Engineer Anything) MCP + skill
+npx rea-agents setup --client antigravity
+
+# Archify + Archify PR skills
+npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent antigravity --global --copy --yes
+
+# Taste Skill (review security report before using on untrusted URLs)
+npx -y skills@latest add https://github.com/Leonxlnx/taste-skill --skill "*" --agent antigravity --global --copy --yes
+
+# Graphify Python CLI + MCP binary (ensure Python Scripts dir is on PATH)
+python -m pip install --user graphifyy
+
+# Paperclip multi-agent orchestrator
+npm install -g paperclipai
+# Launch when ready: paperclipai onboard --yes (or: paperclipai test-drive)
+```
+
+### 3. Harness² + JobBench (WSL Ubuntu)
+```bash
+# Prerequisites: Python 3.12, uv, Node 20+, gcloud CLI
+git clone https://github.com/google-research/harness2.git ~/harness2
+cd ~/harness2
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install -e '.[render]'
+
+# Local offline demo (no API keys required)
+harness2-demo --output runs/demo --k 2
+
+# Benchmark setup (JobBench)
+cp .env.example .env
+harness2-setup jb
+
+# Configure Vertex AI credentials & models in .env, then authenticate:
+gcloud auth application-default login
+harness2-check --bench jb
+```
+
+---
+
+## 6. Best Practices & Guardrails
+- **Never commit secrets**: Keep `.env`, GCP credentials, API keys, and `mcp_config.json` tokens out of Git repositories.
+- **Avoid duplicate installs**: Don't install the same repo via both `agy plugin install` and `npx skills add`, or Antigravity will see duplicate skills.
+- **Scope your context**: When seeding skills into Harness² or prompting Antigravity on large projects, name the exact skill or workflow you want rather than asking the agent to apply everything at once.
