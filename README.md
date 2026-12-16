@@ -13,9 +13,9 @@ flowchart TB
   User["You (Antigravity Chat / IDE)"] --> Agy["Antigravity Agent (Windows)"]
 
   subgraph Win["Windows Host (~/.gemini/config/)"]
-    Plugins["Plugins (~/.gemini/config/plugins/)<br/>superpowers · ecc · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max<br/>marketing-skills · humanizer"]
+    Plugins["Plugins (~/.gemini/config/plugins/)<br/>superpowers · ecc · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max<br/>open-design · career-ops · marketing-skills · humanizer"]
     Skills["Global Skills (~/.gemini/config/skills/)<br/>reverse-engineer-anything · archify · archify-pr<br/>design-taste-frontend"]
-    MCP["MCP Servers (~/.gemini/config/mcp_config.json)<br/>rea (rea-agents@6.7.0) · graphify-mcp"]
+    MCP["MCP Servers (global + plugins)<br/>rea (rea-agents@6.7.0) · graphify-mcp · open-design"]
     Paperclip["Paperclip CLI (paperclipai)<br/>Multi-agent org & runtime orchestration"]
   end
 
@@ -74,17 +74,19 @@ Instead of invoking plugins at random, map each tool to a specific phase of your
 | **`impeccable`** | Plugin (1 skill) | Design vocabulary for steering UI quality (`polish`, `bolder`, `critique`, `audit`) and catching generic "AI slop" before shipping. |
 | **`ui-ux-pro-max`** | Plugin (7 skills) | Cross-platform UI/UX design systems, brand identity, banners, and HTML/Chart.js slide decks. |
 | **`design-taste-frontend`** (`taste-skill`) | Global skill | Art-directed landing pages and browser-verified frontend polish. *(Note: `skills.sh` automated scanners flagged `library/sites.json` and indirect prompt-injection risk when scraping arbitrary external URLs—review before using on untrusted sites.)* |
+| **`open-design`** (`nexu-io/open-design`) | Plugin + MCP (`open-design`) | Local-first collaborative AI design workspace for motion, prototypes, websites, dashboards, presentations, images, and videos. Connects via `od mcp --daemon-url http://127.0.0.1:7456` when the OpenDesign daemon is running. |
 
 ### D. Reverse Engineering & Runtime Inspection
 | Tool | Type | Best Used For |
 |---|---|---|
 | **REA (`rea-agents@6.7.0`)** | Global MCP server (`rea`) + Global skill (`reverse-engineer-anything`) | Inspecting shipped apps/binaries without source: Electron `.asar` & JS bundles, ZIP/APK/IPA/MSIX archives, .NET assemblies, HAR/SAZ network captures, and live browser runtime. *(Native C/C++ or Android decompilation optionally connects to Ghidra/JADX if configured later.)* |
 
-### E. Writing & Growth
+### E. Writing, Growth & Career Ops
 | Tool | Type | Best Used For |
 |---|---|---|
 | **`humanizer`** | Plugin (1 skill) | Removing telltale AI phrasing from prose, docs, blog posts, and emails. |
 | **`marketing-skills`** | Plugin (53 skills) | Copywriting, SEO audits, CRO, pricing, onboarding, launches, and growth loops. |
+| **`career-ops`** (`career-ops-hq/career-ops`) | Plugin (2 hooks) + Global CLI (`@santifer/career-ops`) | Local AI job-search agent: scan job boards, score roles 1–5 against your CV, tailor ATS-friendly resumes/cover letters, prep interviews, and track applications (`career-ops init <folder>`). |
 
 ### F. Multi-Agent & Recursive Harness Orchestration
 | Tool | Runtime | Best Used For |
@@ -115,7 +117,19 @@ Instead of invoking plugins at random, map each tool to a specific phase of your
    > *"Use REA to inspect `C:\path\to\resources\app.asar` and trace how authentication tokens are stored and refreshed."*
 3. Pair with `archify` to turn REA's findings into an interactive architecture or sequence diagram.
 
-### Playbook 4: Drive Harness² (WSL Ubuntu) from Antigravity
+### Playbook 4: Collaborative Design in OpenDesign
+1. Start the local OpenDesign daemon on `http://127.0.0.1:7456` (either from a local `nexu-io/open-design` clone via `corepack enable && pnpm install && pnpm tools-dev run web` with `od` on `PATH`, or via `deploy/docker-compose.yml`).
+2. In Antigravity, the `open-design` plugin's MCP server (`od mcp --daemon-url http://127.0.0.1:7456`) lets you create and iterate on prototypes, decks, dashboards, and visual assets directly inside the OpenDesign workspace—paired with `impeccable` and `ui-ux-pro-max` for design review.
+
+### Playbook 5: AI Job Search with Career-Ops
+1. Create a dedicated job-search workspace:
+   ```powershell
+   career-ops init C:\Users\Ng Yi MIng\.gemini\antigravity\scratch\career-ops
+   ```
+2. Open that folder in Antigravity and chat to set up your CV, profile, and target roles.
+3. Paste job postings or run scans to score roles 1–5, generate ATS-tailored resumes and cover letters (pair with `humanizer` for natural tone), and track applications locally.
+
+### Playbook 6: Drive Harness² (WSL Ubuntu) from Antigravity
 Harness² runs in **WSL Ubuntu** using its own **OpenCode** or **Codex** executor—it does not load Antigravity plugins directly, but you can pair them cleanly:
 - **Drive experiments from Antigravity**: Ask Antigravity to run `harness2`, `harness2-judge`, and `harness2-report` in WSL Ubuntu, inspect `~/harness2/runs/`, and diagnose failures.
 - **Reuse selected `SKILL.md` skills inside Harness²**: Your Windows plugins are readable from WSL at `/mnt/c/Users/<you>/.gemini/config/plugins/<plugin>/skills/`. Copy 2–5 domain-relevant `SKILL.md` folders into your WSL OpenCode/Codex skill path rather than loading all 400+ skills at once.
@@ -161,6 +175,9 @@ paperclipai --version
 
 # Verify Graphify CLI
 graphify --help
+
+# Verify Career-Ops CLI
+career-ops --help
 ```
 
 In **WSL Ubuntu** (Harness² + JobBench):
@@ -187,6 +204,8 @@ agy plugin install https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 agy plugin install https://github.com/DietrichGebert/ponytail
 agy plugin install https://github.com/pbakaus/impeccable
 agy plugin install https://github.com/Graphify-Labs/graphify
+agy plugin install https://github.com/nexu-io/open-design
+agy plugin install https://github.com/career-ops-hq/career-ops
 ```
 
 ### 2. Global Skills & CLIs (Windows PowerShell)
@@ -206,6 +225,14 @@ python -m pip install --user graphifyy
 # Paperclip multi-agent orchestrator
 npm install -g paperclipai
 # Launch when ready: paperclipai onboard --yes (or: paperclipai test-drive)
+
+# Career-Ops global workspace initializer
+npm install -g @santifer/career-ops
+# Create a workspace: career-ops init ./career-ops
+
+# OpenDesign local daemon (optional, needed for the open-design MCP server on :7456)
+# git clone https://github.com/nexu-io/open-design.git
+# cd open-design && corepack enable && pnpm install && pnpm tools-dev run web
 ```
 
 ### 3. Harness² + JobBench (WSL Ubuntu)
