@@ -13,8 +13,8 @@ flowchart TB
   User["You (Antigravity Chat / IDE)"] --> Agy["Antigravity Agent (Windows)"]
 
   subgraph Win["Windows Host (~/.gemini/config/)"]
-    Plugins["Plugins (~/.gemini/config/plugins/)<br/>superpowers · ecc · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max<br/>open-design · career-ops · marketing-skills · humanizer"]
-    Skills["Global Skills (~/.gemini/config/skills/)<br/>reverse-engineer-anything · archify · archify-pr<br/>design-taste-frontend"]
+    Plugins["Plugins (~/.gemini/config/plugins/)<br/>superpowers · ecc · egm · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max · unslop<br/>open-design · hyperframes · claude-mem · last30days-skill<br/>instagram-agent · career-ops · marketing-skills · humanizer"]
+    Skills["Global Skills (~/.gemini/config/skills/)<br/>reverse-engineer-anything · archify · archify-pr<br/>design-taste-frontend · remotion-best-practices<br/>video-use · agent-reach"]
     MCP["MCP Servers (global + plugins)<br/>rea (rea-agents@6.7.0) · graphify-mcp · open-design"]
     Paperclip["Paperclip CLI (paperclipai)<br/>Multi-agent org & runtime orchestration"]
   end
@@ -67,6 +67,7 @@ Instead of invoking plugins at random, map each tool to a specific phase of your
 | **`agent-skills`** | Plugin (26 skills, 5 subagents) | Production engineering workflows plus dedicated subagents: `code-reviewer`, `security-auditor`, `test-engineer`, `accessibility-auditor`, `web-performance-auditor`. |
 | **`ecc`** | Plugin (328 skills, 23 rules) | Broad language/framework patterns (Python, Go, Rust, TypeScript, Django, Laravel, Spring Boot, Postgres, Docker, Kubernetes, Playwright E2E, security reviews). |
 | **`ponytail`** | Plugin (7 skills) | Anti-overengineering mindset: reuse existing code, standard libraries, and platform features before writing new abstractions. |
+| **`egm`** (`google/elephant-goldfish-model`) | Official Plugin (7 skills, 10 agents) | Multi-perspective software design and document review using Elephant/Goldfish personas. |
 
 ### C. Frontend, UI/UX & Design Craft
 | Tool | Type | Best Used For |
@@ -75,24 +76,48 @@ Instead of invoking plugins at random, map each tool to a specific phase of your
 | **`ui-ux-pro-max`** | Plugin (7 skills) | Cross-platform UI/UX design systems, brand identity, banners, and HTML/Chart.js slide decks. |
 | **`design-taste-frontend`** (`taste-skill`) | Global skill | Art-directed landing pages and browser-verified frontend polish. *(Note: `skills.sh` automated scanners flagged `library/sites.json` and indirect prompt-injection risk when scraping arbitrary external URLs—review before using on untrusted sites.)* |
 | **`open-design`** (`nexu-io/open-design`) | Plugin + MCP (`open-design`) | Local-first collaborative AI design workspace for motion, prototypes, websites, dashboards, presentations, images, and videos. Connects via `od mcp --daemon-url http://127.0.0.1:7456` when the OpenDesign daemon is running. |
+| **`unslop`** (`heydamir/unslop`) | Plugin (1 skill) | Turns AI-looking, vibecoded React/Tailwind/HTML interfaces into cohesive, characterful designs (spacing, color, typography, icons, visuals). |
 
 ### D. Reverse Engineering & Runtime Inspection
 | Tool | Type | Best Used For |
 |---|---|---|
 | **REA (`rea-agents@6.7.0`)** | Global MCP server (`rea`) + Global skill (`reverse-engineer-anything`) | Inspecting shipped apps/binaries without source: Electron `.asar` & JS bundles, ZIP/APK/IPA/MSIX archives, .NET assemblies, HAR/SAZ network captures, and live browser runtime. *(Native C/C++ or Android decompilation optionally connects to Ghidra/JADX if configured later.)* |
 
-### E. Writing, Growth & Career Ops
+### E. Video & Media Production
+| Tool | Type | Best Used For |
+|---|---|---|
+| **`hyperframes`** (`heygen-com/hyperframes`) | Plugin (9 skills) | HTML-to-MP4 video authoring, Remotion-to-HyperFrames conversion, frame-accurate video reverse-engineering, color grading, and interactive slideshows. |
+| **`remotion-best-practices`** (`remotion-dev/remotion`) | Global skill (with 13 sub-skills) | Programmatic React video creation, captions, maps, Studio preview, and rendering best practices. |
+| **`video-use`** (`browser-use/video-use`) | Global skill + Python helpers | Conversational editing of real footage (transcription, word-boundary cuts, color grading, overlay animations, and subtitle burn-in). |
+
+### F. Research, Web Access & Cross-Session Memory
+| Tool | Type | Best Used For |
+|---|---|---|
+| **`last30days-skill`** (`mvanhorn/last30days-skill`) | Plugin (1 skill) | Researching any topic across the last 30 days of Reddit, X, YouTube, TikTok, Hacker News, and Polymarket. |
+| **`agent-reach`** (`Panniantong/Agent-Reach`) | Global skill + Python CLI (`agent-reach 1.6.2`) | Read-only extraction across YouTube transcripts, Twitter/X, Reddit, Bilibili, Xiaohongshu, GitHub, and V2EX without API fees. |
+| **`claude-mem`** (`thedotmack/claude-mem`) | Plugin (`17.13.0`) | Cross-session context capture and memory compression. *(Note: installed under `plugins/claude-mem`; full hook/worker wiring is packaged in its `plugin/` subdir if you want to connect its local worker service later.)* |
+
+### G. Writing, Growth, Social & Career Ops
 | Tool | Type | Best Used For |
 |---|---|---|
 | **`humanizer`** | Plugin (1 skill) | Removing telltale AI phrasing from prose, docs, blog posts, and emails. |
 | **`marketing-skills`** | Plugin (53 skills) | Copywriting, SEO audits, CRO, pricing, onboarding, launches, and growth loops. |
+| **`instagram-agent`** (`Jakeschincariol/instagram-agent-skill`) | Plugin (13 skills) | End-to-end Instagram workflows: account audits, viral research, Reels hooks, carousels, captions, DMs, and humanizing copy. |
 | **`career-ops`** (`career-ops-hq/career-ops`) | Plugin (2 hooks) + Global CLI (`@santifer/career-ops`) | Local AI job-search agent: scan job boards, score roles 1–5 against your CV, tailor ATS-friendly resumes/cover letters, prep interviews, and track applications (`career-ops init <folder>`). |
 
-### F. Multi-Agent & Recursive Harness Orchestration
+### H. Multi-Agent & Recursive Harness Orchestration
 | Tool | Runtime | Best Used For |
 |---|---|---|
 | **`paperclipai`** (`paperclipai` / `pc`) | Windows global CLI | Self-hosted agent org chart & control plane that coordinates multiple agent runtimes (Antigravity, Claude Code, Codex, OpenCode, Cursor). |
 | **`harness2`** (`google-research/harness2`) | WSL Ubuntu (`~/harness2/.venv`) | Recursive agent harnessing (**Propose–Probe–Compose**) over OpenCode or Codex executors on professional benchmarks (`JobBench`, `LAB`, `WorkBuddy-Bench`). |
+
+### I. Standalone Apps & Local LLM Routers (Reference Only)
+These repositories are standalone applications or OpenAI-compatible LLM routers rather than Antigravity skills, so they are documented here for reference without local installation:
+- **[THU-MAIC/OpenMAIC](https://github.com/THU-MAIC/OpenMAIC)** — Open Multi-Agent Interactive Classroom web app for generating interactive, multi-agent learning experiences.
+- **[magnitudedev/magnitude](https://github.com/magnitudedev/magnitude)** — Open-source local inference engine that spreads models across GPU, RAM, and SSD on everyday Macs and PCs.
+- **[HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)** — Standalone personal trading agent application.
+- **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** — Free LLM API aggregator exposing multiple free providers behind one OpenAI-compatible `/v1` endpoint.
+- **[cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute)** — Open-source multi-provider OpenAI-compatible router with quota-aware fallback, caching, and token compression.
 
 ---
 
@@ -178,6 +203,9 @@ graphify --help
 
 # Verify Career-Ops CLI
 career-ops --help
+
+# Verify Agent-Reach CLI
+agent-reach --help
 ```
 
 In **WSL Ubuntu** (Harness² + JobBench):
@@ -206,6 +234,11 @@ agy plugin install https://github.com/pbakaus/impeccable
 agy plugin install https://github.com/Graphify-Labs/graphify
 agy plugin install https://github.com/nexu-io/open-design
 agy plugin install https://github.com/career-ops-hq/career-ops
+agy plugin install https://github.com/heygen-com/hyperframes
+agy plugin install https://github.com/thedotmack/claude-mem
+agy plugin install https://github.com/mvanhorn/last30days-skill
+agy plugin install https://github.com/Jakeschincariol/instagram-agent-skill
+agy plugin install https://github.com/heydamir/unslop
 ```
 
 ### 2. Global Skills & CLIs (Windows PowerShell)
@@ -221,6 +254,12 @@ npx -y skills@latest add https://github.com/Leonxlnx/taste-skill --skill "*" --a
 
 # Graphify Python CLI + MCP binary (ensure Python Scripts dir is on PATH)
 python -m pip install --user graphifyy
+
+# Agent-Reach Python CLI + global skill (ensure Python Scripts dir is on PATH)
+python -m pip install --user https://github.com/Panniantong/Agent-Reach/archive/main.zip
+
+# Remotion Best Practices skill (single skill from remotion-dev/remotion)
+npx -y skills@latest add https://github.com/remotion-dev/remotion --skill remotion-best-practices --agent antigravity --global --copy --yes
 
 # Paperclip multi-agent orchestrator
 npm install -g paperclipai
