@@ -13,7 +13,7 @@ flowchart TB
   User["You (Antigravity Chat / IDE)"] --> Agy["Antigravity Agent (Windows)"]
 
   subgraph Win["Windows Host (~/.gemini/config/)"]
-    Plugins["Plugins (~/.gemini/config/plugins/)<br/>superpowers · ecc · egm · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max · unslop<br/>open-design · hyperframes · claude-mem · last30days-skill<br/>instagram-agent · career-ops · marketing-skills · humanizer"]
+    Plugins["Plugins (~/.gemini/config/plugins/)<br/>superpowers · ecc · egm · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max · unslop<br/>open-design · hyperframes · claude-mem · last30days-skill<br/>instagram-agent · career-ops · cli-anything · marketing-skills · humanizer"]
     Skills["Global Skills (~/.gemini/config/skills/)<br/>reverse-engineer-anything · archify · archify-pr<br/>design-taste-frontend · remotion-best-practices<br/>video-use · agent-reach"]
     MCP["MCP Servers (global + plugins)<br/>rea (rea-agents@6.7.0) · graphify-mcp · open-design"]
     Paperclip["Paperclip CLI (paperclipai)<br/>Multi-agent org & runtime orchestration"]
@@ -68,6 +68,7 @@ Instead of invoking plugins at random, map each tool to a specific phase of your
 | **`ecc`** | Plugin (328 skills, 23 rules) | Broad language/framework patterns (Python, Go, Rust, TypeScript, Django, Laravel, Spring Boot, Postgres, Docker, Kubernetes, Playwright E2E, security reviews). |
 | **`ponytail`** | Plugin (7 skills) | Anti-overengineering mindset: reuse existing code, standard libraries, and platform features before writing new abstractions. |
 | **`egm`** (`google/elephant-goldfish-model`) | Official Plugin (7 skills, 10 agents) | Multi-perspective software design and document review using Elephant/Goldfish personas. |
+| **`cli-anything`** (`HKUDS/CLI-Anything`) | Plugin (5 skills) + Python CLI (`cli-hub 0.4.1`) | Turn any software into an agent-native CLI (`cli-anything`, `list`, `refine`, `test`, `validate`) and browse/install community CLI harnesses via `cli-hub install <name>`. |
 
 ### C. Frontend, UI/UX & Design Craft
 | Tool | Type | Best Used For |
@@ -206,6 +207,9 @@ career-ops --help
 
 # Verify Agent-Reach CLI
 agent-reach --help
+
+# Verify CLI-Hub (CLI-Anything)
+cli-hub --version
 ```
 
 In **WSL Ubuntu** (Harness² + JobBench):
@@ -239,6 +243,7 @@ agy plugin install https://github.com/thedotmack/claude-mem
 agy plugin install https://github.com/mvanhorn/last30days-skill
 agy plugin install https://github.com/Jakeschincariol/instagram-agent-skill
 agy plugin install https://github.com/heydamir/unslop
+agy plugin install https://github.com/HKUDS/CLI-Anything
 ```
 
 ### 2. Global Skills & CLIs (Windows PowerShell)
@@ -257,6 +262,9 @@ python -m pip install --user graphifyy
 
 # Agent-Reach Python CLI + global skill (ensure Python Scripts dir is on PATH)
 python -m pip install --user https://github.com/Panniantong/Agent-Reach/archive/main.zip
+
+# CLI-Anything Hub package manager (installs cli-hub)
+python -m pip install --user cli-anything-hub
 
 # Remotion Best Practices skill (single skill from remotion-dev/remotion)
 npx -y skills@latest add https://github.com/remotion-dev/remotion --skill remotion-best-practices --agent antigravity --global --copy --yes
