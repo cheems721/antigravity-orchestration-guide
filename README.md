@@ -13,9 +13,9 @@ flowchart TB
   User["You (Antigravity Chat / IDE)"] --> Agy["Antigravity Agent (Windows)"]
 
   subgraph Win["Windows Host (~/.gemini/config/)"]
-    Plugins["Plugins (~/.gemini/config/plugins/)<br/>superpowers · ecc · egm · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max · unslop<br/>open-design · hyperframes · claude-mem · last30days-skill<br/>instagram-agent · career-ops · cli-anything · marketing-skills · humanizer"]
+    Plugins["Plugins (~/.gemini/config/plugins/)<br/>agy-fast · superpowers · ecc · egm · agent-skills · mattpocock-skills<br/>graphify · ponytail · impeccable · ui-ux-pro-max · unslop<br/>open-design · hyperframes · claude-mem · last30days-skill<br/>instagram-agent · career-ops · cli-anything · marketing-skills · humanizer"]
     Skills["Global Skills (~/.gemini/config/skills/)<br/>reverse-engineer-anything · archify · archify-pr<br/>design-taste-frontend · remotion-best-practices<br/>video-use · agent-reach"]
-    MCP["MCP Servers (global + plugins)<br/>rea (rea-agents@6.7.0) · graphify-mcp · open-design"]
+    MCP["MCP Servers (global + plugins)<br/>agy-fast (fast) · rea (rea-agents@6.7.0) · graphify-mcp · open-design"]
     Paperclip["Paperclip CLI (paperclipai)<br/>Multi-agent org & runtime orchestration"]
   end
 
@@ -69,6 +69,7 @@ Instead of invoking plugins at random, map each tool to a specific phase of your
 | **`ponytail`** | Plugin (7 skills) | Anti-overengineering mindset: reuse existing code, standard libraries, and platform features before writing new abstractions. |
 | **`egm`** (`google/elephant-goldfish-model`) | Official Plugin (7 skills, 10 agents) | Multi-perspective software design and document review using Elephant/Goldfish personas. |
 | **`cli-anything`** (`HKUDS/CLI-Anything`) | Plugin (5 skills) + Python CLI (`cli-hub 0.4.1`) | Turn any software into an agent-native CLI (`cli-anything`, `list`, `refine`, `test`, `validate`) and browse/install community CLI harnesses via `cli-hub install <name>`. |
+| **`agy-fast`** (`INK-Q/agy-fast`) | Plugin (`0.4.0`, 1 rule, 1 hook, 1 MCP server) | Non-invasive MCP accelerator for Antigravity: batches up to 20 searches (`batch_search`), atomic multi-file edits + verify (`apply_edits`), symbol outlines/slices (`quick_outline`, `read_slices`), concurrent checks (`run_checks`), and a `SessionStart` snapshot hook to cut turns and token quota. |
 
 ### C. Frontend, UI/UX & Design Craft
 | Tool | Type | Best Used For |
@@ -210,6 +211,9 @@ agent-reach --help
 
 # Verify CLI-Hub (CLI-Anything)
 cli-hub --version
+
+# Verify agy-fast plugin health
+node "$HOME\.gemini\config\plugins\agy-fast\scripts\install.mjs" doctor
 ```
 
 In **WSL Ubuntu** (Harness² + JobBench):
@@ -250,6 +254,9 @@ agy plugin install https://github.com/HKUDS/CLI-Anything
 ```powershell
 # REA (Reverse Engineer Anything) MCP + skill
 npx rea-agents setup --client antigravity
+
+# agy-fast (non-invasive MCP accelerator plugin + SessionStart snapshot hook)
+npx -y agy-fast install
 
 # Archify + Archify PR skills
 npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent antigravity --global --copy --yes
