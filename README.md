@@ -673,3 +673,9 @@ harness2-check --bench jb
 - **Don't stack competing meta-harnesses:** Pick one planning framework (`superpowers`, `mattpocock`, or `egm`) and one UI critique pack (`impeccable` or `ui-ux-pro-max`) per session—and run `ecc` alone.
 - **Scope context explicitly:** When seeding skills into Harness² or prompting Antigravity on large repos, name the exact skill or workflow you want.
 - **Watch `skills.json` global excludes:** Put repo-specific standalone skills (like `reverse-engineer-anything`) in `<project>\.agents\skills\`, not in global `"exclude"`.
+
+---
+
+Licensed under the [MIT License](LICENSE).
+
+Built with Google Antigravity.
