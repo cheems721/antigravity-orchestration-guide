@@ -64,7 +64,7 @@ Antigravity uses **progressive disclosure** (only skill names, paths, and short 
 
 ## 2. Plugin Bundles & Quick Switcher
 
-All **62 installed plugins** are grouped below into **zero-overlap bundles** so `on`, `off`, `solo`, `use`, and `auto` behave predictably.
+All **63 installed plugins** are grouped below into **zero-overlap bundles** so `on`, `off`, `solo`, `use`, and `auto` behave predictably.
 
 ### Bundle Reference Matrix
 
@@ -91,6 +91,7 @@ All **62 installed plugins** are grouped below into **zero-overlap bundles** so 
 | `web-cloud` | `cloudflare`, `vercel-plugin`, `netlify`, `firebase`, `supabase`, `railway` | 96 skills, 4 agents, 3 rules, 5 MCP servers | **Prefer individual `agy plugin enable <name>`** instead of turning all 6 on at once. |
 | `ops` | `dynatrace`, `linear`, `stripe`, `zapier`, `atlassian-twg-cli` | 43 skills, 3 rules, 4 MCP servers | **Prefer enabling individually** for the specific SaaS/observability stack in use. |
 | `cli-gen` | `cli-anything` | 5 skills (+ `cli-hub` CLI) | Turning desktop/GUI tools into agent-native CLI harnesses. |
+| `notes` | `obsidian` | 7 skills | Local Obsidian vaults: Markdown, Bases, Canvas, Sync/Publish (`obsidian-headless`), web extraction (`defuddle`), and templates (`knap`). |
 | `ecc` *(Solo only)* | `ecc` | 328 skills, 23 rules | **Never combine with other bundles**—328 skills alone exceed the 20k budget and trigger eviction. |
 | `mem` | `claude-mem` | Hooks / worker bridge | Persistent cross-session memory *(leave off if unused to avoid hook latency)*. |
 
@@ -150,6 +151,7 @@ function agy-bundle {
     'web-cloud'   = @('cloudflare', 'vercel-plugin', 'netlify', 'firebase', 'supabase', 'railway')
     'ops'         = @('dynatrace', 'linear', 'stripe', 'zapier', 'atlassian-twg-cli')
     'cli-gen'     = @('cli-anything')
+    'notes'       = @('obsidian')
     'caveman'     = @('caveman')
     'gstack'      = @('gstack')
     'ecc'         = @('ecc')
@@ -401,6 +403,7 @@ Instead of invoking plugins at random, map each tool to a phase of your workflow
 | `gcp-data` | `data-agent-kit-plugin` (`1.4.0`, 44 + 15 MCP + 2 hooks) |
 | `web-cloud` | `cloudflare` (`1.0.4-agy.b60dbb07`, 24 + 2 rules + 1 MCP), `vercel-plugin` (`0.57.0-agy.1246ba50`, 40 + 3 agents + 1 MCP), `netlify` (`1.9.1`, 16 + 1 MCP), `firebase` (`1.0.3-agy.d2375b50`, 13 + 1 agent + 1 rule), `supabase` (`0.1.17-agy.a224d9f1`, 2 + 1 MCP), `railway` (`1.7.0`, 1 + 1 MCP) |
 | `ops` | `dynatrace` (`10.0.0-agy.98ce5be2`, 38 + 1 rule + 1 MCP), `linear` (`1.0.0-agy.4dbbe23f`, 1 MCP), `stripe` (`0.0.2`, 1 MCP), `zapier` (`1.2.0-agy.8889deaf`, 4 + 2 rules + 1 MCP), `atlassian-twg-cli` (`1.0.14`, 1) |
+| `notes` | `obsidian` (`1.2.3`, 7 skills — `defuddle`, `json-canvas`, `knap`, `obsidian-bases`, `obsidian-cli`, `obsidian-headless`, `obsidian-markdown`) |
 
 ### I. Multi-Agent & Recursive Harness Orchestration
 | Tool | Runtime | Best Used For |
@@ -592,7 +595,7 @@ agy plugin install https://github.com/cathrynlavery/diagram-design
 agy plugin install https://github.com/JuliusBrussee/caveman
 agy plugin install https://github.com/KnowifyLab/Understand-Anything
 ```
-*(Official/partner Marketplace plugins such as `context7`, `browse`, `gdocs`, `gdrive`, `egm`, `chrome-devtools-plugin`, `modern-web-guidance-plugin`, `robotics-*`, `flutter`, `android-cli-plugin`, `data-agent-kit-plugin`, `gemini-api`, `cloudflare`, `vercel-plugin`, `netlify`, `firebase`, `supabase`, `railway`, `dynatrace`, `linear`, `stripe`, `zapier`, `atlassian-twg-cli`, and the Science shelf are installed via **Plugins → Marketplace**.)*
+*(Official/partner Marketplace plugins such as `context7`, `browse`, `gdocs`, `gdrive`, `obsidian`, `egm`, `chrome-devtools-plugin`, `modern-web-guidance-plugin`, `robotics-*`, `flutter`, `android-cli-plugin`, `data-agent-kit-plugin`, `gemini-api`, `cloudflare`, `vercel-plugin`, `netlify`, `firebase`, `supabase`, `railway`, `dynatrace`, `linear`, `stripe`, `zapier`, `atlassian-twg-cli`, and the Science shelf are installed via **Plugins → Marketplace**.)*
 
 ### 2. Global Skills & CLIs (Windows PowerShell)
 ```powershell
